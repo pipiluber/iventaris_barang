@@ -219,7 +219,53 @@ di sistem inventaris barang
         </div>
 
         <!-- CARD -->
+@if(session('success'))
 
+<div style="
+    background:white;
+    padding:25px;
+    border-radius:20px;
+    margin-bottom:20px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.08);
+">
+
+    <h2 style="
+        color:#4f46e5;
+        margin-bottom:15px;
+    ">
+        🧾 Struk Barang
+    </h2>
+
+    <p>
+        <b>Nama Barang:</b>
+        {{ session('success')['nama_barang'] }}
+    </p>
+
+    <p>
+        <b>Kode Barang:</b>
+        {{ session('success')['kode_barang'] }}
+    </p>
+
+    <p>
+        <b>Total Harga:</b>
+        Rp {{ number_format(session('success')['total_harga'],0,',','.') }}
+    </p>
+
+    <button onclick="window.print()" style="
+        margin-top:15px;
+        background:#4f46e5;
+        color:white;
+        border:none;
+        padding:12px 20px;
+        border-radius:10px;
+        cursor:pointer;
+    ">
+        🖨️ Print Struk
+    </button>
+
+</div>
+
+@endif
         <div class="cards">
 
             <div class="card">

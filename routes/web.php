@@ -164,10 +164,7 @@ Route::get('/barang/tambah', function () {
     return view('barang.tambah');
 
 });
-
 Route::post('/barang/tambah', function (Request $request) {
-
-   
 
     DB::table('barangs')->insert([
 
@@ -187,9 +184,19 @@ Route::post('/barang/tambah', function (Request $request) {
 
     ]);
 
-    return redirect('/barang');
+    $barang = DB::table('barangs')
+        ->latest()
+        ->first();
+
+  return redirect('/dashboard')->with('success', [
+    'nama_barang' => $barang->nama_barang,
+    'kode_barang' => $barang->kode_barang,
+    'total_harga' => $barang->total_harga
+]);
 
 });
+
+
 
 /*
 |--------------------------------------------------------------------------

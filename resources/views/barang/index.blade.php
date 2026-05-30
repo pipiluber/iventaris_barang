@@ -328,6 +328,7 @@
                         <th>Harga</th>
                         <th>Total Harga</th>
                         <th>Kondisi</th>
+                        <th>Tanggal Masuk</th>
                         <th>Aksi</th>
                     </tr>
 
@@ -346,6 +347,7 @@
                         <td>{{ $item->kategori }}</td>
 
                         <td>{{ $item->stok }}</td>
+                        
 
                         <td>
                             Rp {{ number_format($item->harga,0,',','.') }}
